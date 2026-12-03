@@ -1,0 +1,2037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Very Questionable Christmas</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #f9d68b;
+    --cream: #fff5e7;
+    --red: #a52c4e;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #070b19;
+    color: var(--cream);
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -5;
+    background:
+        radial-gradient(ellipse at 50% 80%, #422139, transparent 65%),
+        linear-gradient(#030714, #111b35 60%, #38243d);
+}
+
+.aurora {
+    position: absolute;
+    top: 5%;
+    left: -30%;
+    width: 160%;
+    height: 45%;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        #00ffc355,
+        #3bafff44,
+        #8b57ff55,
+        #fa65b533,
+        transparent
+    );
+    filter: blur(35px);
+    border-radius: 50%;
+    animation: aurora 14s ease-in-out infinite alternate;
+}
+
+.aurora.two {
+    top: 20%;
+    opacity: .6;
+    animation-duration: 21s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes aurora {
+    from {
+        transform: rotate(-15deg) translateX(-8%) scaleY(.65);
+    }
+    to {
+        transform: rotate(12deg) translateX(8%) scaleY(1.4);
+    }
+}
+
+.moon {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fffef0, #b9d1e6);
+    box-shadow: 0 0 40px #dceaff66, 0 0 100px #c9e6ff33;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: 1; }
+}
+
+.mountains {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 43%;
+}
+
+.forest {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30%;
+}
+
+.snow {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    z-index: 20;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate(80px, 110vh) rotate(360deg);
+    }
+}
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    display: flex;
+    justify-content: space-around;
+    border-top: 3px solid #53634b;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.bulb {
+    width: 12px;
+    height: 23px;
+    border-radius: 35% 35% 55% 55%;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.ornament {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff0bd, #c18e35, #573713);
+    box-shadow: 0 0 25px #f7c55c44;
+    animation: swing 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ornament::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 150px;
+    width: 1px;
+    background: #e4c384;
+}
+
+@keyframes swing {
+    from { transform: translateX(-12px) rotate(-8deg); }
+    to { transform: translateX(12px) rotate(8deg); }
+}
+
+main {
+    width: min(850px, 94%);
+    margin: 75px auto 30px;
+}
+
+.date {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    line-height: 1.08;
+    margin: 22px 0;
+    background: linear-gradient(#fff9e6, #ffdb8d, #bb843d);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #f9ce5944);
+}
+
+h2 {
+    color: var(--gold);
+    font-size: clamp(24px, 5vw, 34px);
+}
+
+p {
+    line-height: 1.6;
+}
+
+.panel {
+    padding: 28px;
+    margin: 25px 0;
+    background: linear-gradient(145deg, #481831dd, #111427e8);
+    border: 1px solid #e4bd7766;
+    border-radius: 25px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 70px #0007, inset 0 0 40px #ffcf6008;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.btn {
+    padding: 14px 25px;
+    margin: 6px;
+    border: 1px solid #f1cf8b;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffe9b3, #c99a4e);
+    color: #38172a;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.btn.secondary {
+    background: #ffffff09;
+    border-color: #ffffff33;
+    color: var(--cream);
+}
+
+.start {
+    font-size: 23px;
+    padding: 18px 42px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.gamecard {
+    position: relative;
+    padding: 30px 15px;
+    border: 1px solid #dfb87966;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #70234199, #25122d);
+    color: var(--cream);
+    transition: .25s;
+    box-shadow: 0 8px 25px #0004;
+}
+
+.gamecard:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 0 30px #ffca4933;
+}
+
+.gamecard .emoji {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.gamecard strong {
+    display: block;
+    font-size: 22px;
+    color: var(--gold);
+}
+
+.gamecard small {
+    display: block;
+    margin-top: 9px;
+    color: #d7bfc9;
+    font-size: 14px;
+}
+
+.gamecard.finished::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    color: #a2edc2;
+    font-size: 24px;
+}
+
+.question {
+    min-height: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    margin: 20px 0;
+    font-size: clamp(20px, 4vw, 28px);
+    line-height: 1.5;
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+}
+
+.category {
+    color: #d9bda6;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin: 12px 0;
+    border: 1px solid #dfb87966;
+    border-radius: 14px;
+    background: #ffffff09;
+    color: white;
+    font-size: 18px;
+    transition: .2s;
+}
+
+.choice:hover {
+    background: #a52c4e66;
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.choice.selected {
+    background: #a52c4e;
+    border-color: var(--gold);
+}
+
+#feedback {
+    min-height: 30px;
+    margin: 18px 0;
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.progress {
+    height: 8px;
+    background: #ffffff15;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #b68035, #ffe8ad);
+    transition: width .4s;
+}
+
+.wheelwrap {
+    position: relative;
+    width: min(340px, 95%);
+    margin: 35px auto 25px;
+}
+
+.pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    color: var(--gold);
+    z-index: 5;
+    filter: drop-shadow(0 0 5px black);
+}
+
+#wheel {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 7px solid var(--gold);
+    position: relative;
+    box-shadow: 0 0 40px #e6bc5944;
+    transition: transform 3.5s cubic-bezier(.12,.75,.12,1);
+}
+
+.wheellabel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 5px black;
+}
+
+.hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: #38172a;
+    border: 3px solid #fff1c4;
+    border-radius: 50%;
+    font-size: 27px;
+    box-shadow: 0 0 15px #0005;
+}
+
+.person {
+    font-size: clamp(27px, 6vw, 42px);
+    color: var(--gold);
+    padding: 28px 10px;
+}
+
+.assignments {
+    background: #ffffff08;
+    border-radius: 15px;
+    padding: 12px;
+    margin: 15px 0;
+}
+
+.resultNumber {
+    font-size: 75px;
+    color: var(--gold);
+    text-shadow: 0 0 30px #ffcf6055;
+}
+
+#musicToggle {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #e4be7c88;
+    border-radius: 50%;
+    background: #211227ee;
+    color: var(--gold);
+    font-size: 22px;
+    z-index: 40;
+}
+
+#songName {
+    color: #bda7b7;
+    font-size: 12px;
+}
+
+footer {
+    color: #c5b2c3;
+    font-size: 13px;
+    padding: 25px;
+}
+
+.confetti {
+    position: fixed;
+    top: -25px;
+    pointer-events: none;
+    z-index: 50;
+    animation: snowfall 3s linear forwards;
+}
+
+@media(max-width: 550px) {
+    .panel { padding: 17px; }
+    .menu { gap: 10px; }
+    .gamecard { padding: 22px 8px; }
+    .gamecard strong { font-size: 17px; }
+    .gamecard small { font-size: 12px; }
+    .gamecard .emoji { font-size: 38px; }
+    .ornament { display: none; }
+    .moon { width: 55px; height: 55px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .aurora, .star, .bulb, .ornament {
+        animation: none;
+    }
+    .snow { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="background">
+
+    <div class="aurora"></div>
+    <div class="aurora two"></div>
+    <div class="moon"></div>
+
+    <svg class="mountains" viewBox="0 0 1440 450"
+         preserveAspectRatio="none">
+
+        <path d="M0 450 V220 L180 30 L350 245 L560 0 L820 270 L1040 55 L1280 250 L1440 100 V450 Z"
+              fill="#263951"/>
+
+        <path d="M90 125 L180 30 L270 145 L180 110 L140 150 Z"
+              fill="#c1d5e5" opacity=".8"/>
+
+        <path d="M440 140 L560 0 L700 145 L610 105 L560 135 L510 90 Z"
+              fill="#d9e8f4" opacity=".85"/>
+
+        <path d="M950 150 L1040 55 L1150 165 L1040 125 L1000 145 Z"
+              fill="#c1d5e5" opacity=".8"/>
+
+        <path d="M0 450 V340 Q250 240 500 350 T1000 330 T1440 290 V450 Z"
+              fill="#6d8ca4"/>
+
+        <path d="M0 450 V380 Q350 310 720 395 T1440 345 V450 Z"
+              fill="#b7cbdc"/>
+
+    </svg>
+
+    <svg id="forest" class="forest"
+         viewBox="0 0 1440 300"
+         preserveAspectRatio="none">
+    </svg>
+
+</div>
+
+<div id="lights" class="lights"></div>
+
+<div class="ornament" style="left:5%;top:115px"></div>
+
+<div class="ornament"
+     style="right:5%;top:165px;background:radial-gradient(circle at 30% 25%,#ffc4cb,#a52c4e,#3b0d23)">
+</div>
+
+<button id="musicToggle" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+
+<main>
+
+    <div class="date">DECEMBER 3</div>
+
+    <h1>A Very Questionable<br>Christmas</h1>
+
+    <section id="intro" class="panel">
+
+        <div style="font-size:75px">🎁</div>
+
+        <h2>MAILINNNNN</h2>
+
+        <p>Are you ready my g</p>
+
+        <button class="btn start" onclick="startAdvent()">
+            Let's gooo 🎄
+        </button>
+
+    </section>
+
+    <section id="home" class="panel hidden">
+
+        <h2>Day 3</h2>
+
+        <p>We are being a little questionable today</p>
+
+        <div class="menu">
+
+            <button class="gamecard" id="card-wheel"
+                    onclick="openGame('wheel')">
+                <span class="emoji">🎡</span>
+                <strong>Wheel Spin: Naughty or Nice</strong>
+                <small>5 spins g</small>
+            </button>
+
+            <button class="gamecard" id="card-fms"
+                    onclick="openGame('fms')">
+                <span class="emoji">💋</span>
+                <strong>Fuck, Mistletoe, Sleigh</strong>
+                <small>Choose wisely 😭</small>
+            </button>
+
+            <button class="gamecard" id="card-quiz"
+                    onclick="openGame('quiz')">
+                <span class="emoji">🎅</span>
+                <strong>Santa's Naughty List</strong>
+                <small>Santa is investigating</small>
+            </button>
+
+            <button class="gamecard" id="card-rather"
+                    onclick="openGame('rather')">
+                <span class="emoji">🍷</span>
+                <strong>Christmas Would You Rather</strong>
+                <small>Some very questionable decisions</small>
+            </button>
+
+        </div>
+
+        <p id="completed">Games completed: 0/4</p>
+
+        <div id="allDone" class="hidden">
+            <h2>ABSOLUTE GOAT</h2>
+            <p>Day 3 completed g</p>
+            <p>Merry Christmas Mailinnnnn ❤️</p>
+        </div>
+
+    </section>
+
+    <section id="game" class="panel hidden">
+
+        <button class="btn secondary" onclick="goHome()">
+            ← Back
+        </button>
+
+        <h2 id="gameTitle"></h2>
+
+        <div id="gameContent"></div>
+
+        <div id="feedback" aria-live="polite"></div>
+
+    </section>
+
+    <p id="songName"></p>
+
+    <footer>A very SILLY Christmas 🎄</footer>
+
+</main>
+
+<script>
+
+// BACKGROUND
+
+const background = document.getElementById("background");
+
+for (let i = 0; i < 140; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 75 + "%";
+
+    const size = 1 + Math.random() * 2.5;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.animationDelay = Math.random() * 5 + "s";
+
+    background.appendChild(star);
+}
+
+for (let i = 0; i < 75; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = ["❄", "❅", "❆", "·"][i % 4];
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 7 + Math.random() * 19 + "px";
+    snow.style.opacity = .2 + Math.random() * .65;
+    snow.style.animationDuration = 7 + Math.random() * 14 + "s";
+    snow.style.animationDelay = -Math.random() * 20 + "s";
+
+    document.body.appendChild(snow);
+}
+
+const colors = [
+    "#ffd66b",
+    "#ff547a",
+    "#72e3aa",
+    "#80caff"
+];
+
+for (let i = 0; i < 26; i++) {
+    const bulb = document.createElement("div");
+
+    bulb.className = "bulb";
+    bulb.style.background = colors[i % 4];
+    bulb.style.boxShadow = "0 0 20px " + colors[i % 4];
+    bulb.style.animationDelay = i * .13 + "s";
+
+    document.getElementById("lights").appendChild(bulb);
+}
+
+// CHRISTMAS FOREST
+
+const forest = document.getElementById("forest");
+const svgNS = "http://www.w3.org/2000/svg";
+
+for (let i = 0; i < 30; i++) {
+
+    const x = i * 51 + Math.random() * 20;
+    const h = 75 + Math.random() * 160;
+    const w = h * .42;
+    const y = 300;
+
+    const tree = document.createElementNS(svgNS, "g");
+
+    tree.innerHTML = `
+        <rect x="${x-5}" y="${y-30}" width="10" height="30"
+              fill="#342a28"/>
+
+        <polygon points="${x},${y-h} ${x-w*.65},${y-h*.45} ${x+w*.65},${y-h*.45}"
+                 fill="#153d3b"/>
+
+        <polygon points="${x},${y-h*.8} ${x-w*.85},${y-h*.2} ${x+w*.85},${y-h*.2}"
+                 fill="#123432"/>
+
+        <polygon points="${x},${y-h*.6} ${x-w},${y-15} ${x+w},${y-15}"
+                 fill="#0c2829"/>
+
+        <path d="M${x} ${y-h} L${x-w*.3} ${y-h*.75} L${x} ${y-h*.8} L${x+w*.3} ${y-h*.75} Z"
+              fill="#dce8f1" opacity=".85"/>
+    `;
+
+    if (i % 3 === 0) {
+
+        for (let j = 0; j < 12; j++) {
+
+            const cy = y - 25 - Math.random() * h * .65;
+            const spread = w * (cy - (y-h)) / h * .8;
+            const cx = x + (Math.random()-.5) * spread * 2;
+
+            tree.innerHTML += `
+                <circle cx="${cx}" cy="${cy}" r="2.7"
+                        fill="${colors[j%4]}"
+                        style="filter:drop-shadow(0 0 4px ${colors[j%4]})"/>
+            `;
+        }
+    }
+
+    forest.appendChild(tree);
+}
+
+// GENERAL GAME FUNCTIONS
+
+let currentGame = "";
+let session = 0;
+
+const completed = new Set();
+
+const content = document.getElementById("gameContent");
+
+function shuffle(array) {
+    const a = [...array];
+
+    for (let i = a.length-1; i > 0; i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+    }
+
+    return a;
+}
+
+function pick(array) {
+    return array[Math.floor(Math.random()*array.length)];
+}
+
+function feedback(text) {
+    document.getElementById("feedback").textContent = text;
+}
+
+function confetti() {
+
+    for (let i = 0; i < 40; i++) {
+
+        const c = document.createElement("div");
+
+        c.className = "confetti";
+        c.textContent = pick(["✨","⭐","❤️","🎄","🎁"]);
+
+        c.style.left = Math.random()*100+"vw";
+        c.style.animationDelay = Math.random()*.8+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 4200);
+    }
+}
+
+function complete(game) {
+
+    completed.add(game);
+
+    document.getElementById("card-"+game)
+        .classList.add("finished");
+
+    document.getElementById("completed").textContent =
+        "Games completed: "+completed.size+"/4";
+
+    if (completed.size === 4) {
+        document.getElementById("allDone").classList.remove("hidden");
+    }
+
+    confetti();
+}
+
+function startAdvent() {
+
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+
+    if (!musicOn) toggleMusic();
+}
+
+function goHome() {
+
+    session++;
+    currentGame = "";
+
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+
+    feedback("");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openGame(name) {
+
+    session++;
+    currentGame = name;
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+
+    const titles = {
+        wheel: "Wheel Spin: Naughty or Nice",
+        fms: "Fuck, Mistletoe, Sleigh",
+        quiz: "Santa's Naughty List",
+        rather: "Christmas Would You Rather"
+    };
+
+    document.getElementById("gameTitle").textContent = titles[name];
+
+    feedback("");
+
+    if (name === "wheel") startWheel();
+    if (name === "fms") startFMS();
+    if (name === "quiz") startQuiz();
+    if (name === "rather") startRather();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function progress(current,total) {
+
+    return `
+        <div class="progress">
+            <div class="progressFill"
+                 style="width:${current/total*100}%">
+            </div>
+        </div>
+    `;
+}
+
+function finishScreen(game,text) {
+
+    content.innerHTML = `
+        <div style="font-size:65px">🎄</div>
+        <h2>HUGE W</h2>
+        <p>${text}</p>
+
+        <button class="btn" onclick="goHome()">
+            Back to games
+        </button>
+
+        <button class="btn secondary" onclick="openGame('${game}')">
+            Play again
+        </button>
+    `;
+
+    feedback("");
+    complete(game);
+}
+
+// GAME 1
+// WHEEL SPIN NAUGHTY OR NICE
+
+const wheelPrompts = [
+
+    {
+        type:"Naughty",
+        q:"What's something you find attractive but would never admit?"
+    },
+
+    {
+        type:"Naughty",
+        q:"What's the naughtiest thing you've done on Christmas?"
+    },
+
+    {
+        type:"Naughty",
+        q:"What's something you've always wanted to ask me?"
+    },
+
+    {
+        type:"Nice",
+        q:"What's your favourite part of Christmas?"
+    },
+
+    {
+        type:"Nice",
+        q:"What was the best gift you have ever received?"
+    },
+
+    {
+        type:"Naughty",
+        q:"What would you admit after four glasses of wine?"
+    },
+
+    {
+        type:"Nice",
+        q:"What's your favourite Christmas childhood memory?"
+    },
+
+    {
+        type:"Naughty",
+        q:"What's your biggest turn-on that would genuinely surprise me?"
+    },
+
+    {
+        type:"Naughty",
+        q:"What's the naughtiest thought you've ever had about someone you know?"
+    },
+
+    {
+        type:"Naughty",
+        q:"If you could ask me one spicy question and I had to answer honestly, what would it be?"
+    }
+
+];
+
+let wheelUsed = [];
+let wheelRotation = 0;
+let wheelSpinning = false;
+let wheelAwaiting = false;
+
+function startWheel() {
+
+    wheelUsed = [];
+    wheelRotation = 0;
+    wheelSpinning = false;
+    wheelAwaiting = false;
+
+    const segments = wheelPrompts.map((p,i) => {
+
+        const color = p.type === "Naughty"
+            ? (i%2 ? "#922342" : "#b83b50")
+            : (i%2 ? "#24634e" : "#348568");
+
+        return `${color} ${i*36}deg ${(i+1)*36}deg`;
+
+    }).join(",");
+
+    content.innerHTML = `
+
+        <p>5 spins. Good luck my g</p>
+
+        <div id="spinCounter" class="category">
+            Spins: 0/5
+        </div>
+
+        <div class="wheelwrap">
+
+            <div class="pointer">▼</div>
+
+            <div id="wheel"
+                 style="background:conic-gradient(${segments})">
+
+                ${wheelPrompts.map((p,i)=>`
+
+                    <span class="wheellabel"
+                          style="transform:
+                          translate(-50%,-50%)
+                          rotate(${i*36+18}deg)
+                          translateY(clamp(-115px,-24vw,-75px))
+                          rotate(-${i*36+18}deg)">
+                        ${p.type==="Naughty"?"😈":"😇"}
+                    </span>
+
+                `).join("")}
+
+                <div class="hub">★</div>
+
+            </div>
+
+        </div>
+
+        <button id="spinBtn" class="btn" onclick="spinWheel()">
+            Spin the wheel
+        </button>
+
+        <div id="wheelType" class="category"></div>
+
+        <div id="wheelResult" class="question">
+            Let's see how naughty you are
+        </div>
+
+        <div id="wheelActions" class="hidden">
+
+            <button class="btn" onclick="nextSpin()">
+                Done
+            </button>
+
+            <button class="btn secondary" onclick="nextSpin()">
+                Skip
+            </button>
+
+        </div>
+
+    `;
+}
+
+function spinWheel() {
+
+    if (
+        wheelSpinning ||
+        wheelAwaiting ||
+        wheelUsed.length >= 5
+    ) return;
+
+    const available = wheelPrompts
+        .map((p,i)=>i)
+        .filter(i=>!wheelUsed.includes(i));
+
+    const index = pick(available);
+
+    wheelUsed.push(index);
+
+    wheelSpinning = true;
+
+    const token = session;
+
+    document.getElementById("spinBtn").disabled = true;
+
+    document.getElementById("wheelResult").textContent =
+        "MAILINNNNN";
+
+    document.getElementById("wheelType").textContent = "";
+
+    feedback("");
+
+    const target = (360-(index*36+18))%360;
+    const current = wheelRotation%360;
+    const adjustment = (target-current+360)%360;
+
+    wheelRotation += 1800 + adjustment;
+
+    document.getElementById("wheel").style.transform =
+        "rotate("+wheelRotation+"deg)";
+
+    setTimeout(()=>{
+
+        if (token !== session || currentGame !== "wheel") return;
+
+        const prompt = wheelPrompts[index];
+
+        document.getElementById("wheelType").textContent =
+            prompt.type === "Naughty" ? "😈 NAUGHTY" : "😇 NICE";
+
+        document.getElementById("wheelResult").textContent =
+            prompt.q;
+
+        document.getElementById("spinCounter").textContent =
+            "Spins: "+wheelUsed.length+"/5";
+
+        document.getElementById("wheelActions")
+            .classList.remove("hidden");
+
+        wheelSpinning = false;
+        wheelAwaiting = true;
+
+    },3550);
+}
+
+function nextSpin() {
+
+    if (!wheelAwaiting) return;
+
+    wheelAwaiting = false;
+
+    if (wheelUsed.length === 5) {
+
+        finishScreen("wheel","Five spins completed. Santa knows too much now");
+        return;
+
+    }
+
+    document.getElementById("wheelActions").classList.add("hidden");
+    document.getElementById("spinBtn").disabled = false;
+
+    document.getElementById("wheelResult").textContent =
+        "Ready for another one?";
+
+    document.getElementById("wheelType").textContent = "";
+}
+
+// GAME 2
+// FUCK MISTLETOE SLEIGH
+
+const fmsRounds = [
+
+    ["Arnold","Ruffin","Sword4000"],
+
+    ["Giuseppe","Maefn","Stephan"],
+
+    ["ShinkyPikachu","wolfsbayne","math ematik"],
+
+    ["Badabo","xAquatic","Stanch"],
+
+    ["Krampus","The Grinch","Santa"]
+
+];
+
+const fmsOptions = [
+    "🔥 Fuck",
+    "💋 Mistletoe",
+    "🛷 Sleigh"
+];
+
+let fmsRound = 0;
+let fmsStep = 0;
+let fmsRemaining = [];
+let fmsAnswers = [];
+
+function startFMS() {
+
+    fmsRound = 0;
+    newFMSRound();
+}
+
+function newFMSRound() {
+
+    fmsStep = 0;
+    fmsRemaining = [...fmsOptions];
+    fmsAnswers = [];
+
+    feedback("");
+
+    if (fmsRound >= fmsRounds.length) {
+
+        finishScreen(
+            "fms",
+            "Some very interesting decisions were made today"
+        );
+
+        return;
+    }
+
+    renderFMS();
+}
+
+function renderFMS() {
+
+    const people = fmsRounds[fmsRound];
+
+    content.innerHTML = `
+
+        <div class="category">
+            Round ${fmsRound+1}/5
+        </div>
+
+        ${progress(fmsRound,5)}
+
+        <p>${people.join(" • ")}</p>
+
+        <div class="person">
+            ${people[fmsStep]}
+        </div>
+
+        ${fmsRemaining.map((option,i)=>`
+
+            <button class="choice" onclick="chooseFMS(${i})">
+                ${option}
+            </button>
+
+        `).join("")}
+
+        <div class="assignments">
+
+            ${fmsAnswers.map(a=>`
+                <p>${a.person}: ${a.choice}</p>
+            `).join("")}
+
+        </div>
+
+        <button class="btn secondary" onclick="skipFMS()">
+            Skip round
+        </button>
+
+    `;
+}
+
+function chooseFMS(i) {
+
+    fmsAnswers.push({
+
+        person:fmsRounds[fmsRound][fmsStep],
+        choice:fmsRemaining[i]
+
+    });
+
+    fmsRemaining.splice(i,1);
+
+    fmsStep++;
+
+    if (fmsStep === 3) {
+
+        content.innerHTML = `
+
+            <div class="category">
+                Round ${fmsRound+1}/5
+            </div>
+
+            <h2>MAILINNNNN 😭</h2>
+
+            <div class="assignments">
+
+                ${fmsAnswers.map(a=>`
+
+                    <p style="font-size:21px">
+                        ${a.person}: ${a.choice}
+                    </p>
+
+                `).join("")}
+
+            </div>
+
+            <button class="btn" onclick="nextFMS()">
+                ${fmsRound===4?"Finish":"Next round"}
+            </button>
+
+        `;
+
+    } else {
+
+        renderFMS();
+    }
+}
+
+function nextFMS() {
+    fmsRound++;
+    newFMSRound();
+}
+
+function skipFMS() {
+    nextFMS();
+}
+
+// GAME 3
+// SANTA'S NAUGHTY LIST
+
+const quizQuestions = [
+
+    {
+        q:"Santa accidentally delivers someone else's expensive Christmas present to you. What do you do?",
+
+        a:[
+            "Return it immediately",
+            "Open it to see what's inside",
+            "Keep it and feel slightly guilty",
+            "Finders keepers g"
+        ]
+    },
+
+    {
+        q:"How early would you secretly open your Christmas presents?",
+
+        a:[
+            "Never. I wait until Christmas",
+            "Christmas Eve",
+            "A few days before Christmas",
+            "The second nobody is looking"
+        ]
+    },
+
+    {
+        q:"You've had four glasses of wine at the Christmas dinner. What's happening?",
+
+        a:[
+            "I'm going to bed",
+            "I'm singing Christmas songs",
+            "I'm exposing everyone's embarrassing secrets",
+            "I'm causing an international incident"
+        ]
+    },
+
+    {
+        q:"Someone you find attractive catches you underneath the mistletoe. What do you do?",
+
+        a:[
+            "Pretend I didn't notice",
+            "Blush and get awkward",
+            "Give them a cheeky smile",
+            "Ask them what they're waiting for"
+        ]
+    },
+
+    {
+        q:"What's the naughtiest Christmas wish you'd make if Santa guaranteed complete secrecy?",
+
+        a:[
+            "A romantic evening with my crush",
+            "An unforgettable make-out session",
+            "A night of shameless flirting and teasing",
+            "Something so naughty even Krampus would blush"
+        ]
+    }
+
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = 0;
+
+function startQuiz() {
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = 0;
+
+    renderQuiz();
+}
+
+function renderQuiz() {
+
+    feedback("");
+
+    if (quizIndex >= quizQuestions.length) {
+
+        showQuizResult();
+        return;
+    }
+
+    const q = quizQuestions[quizIndex];
+
+    content.innerHTML = `
+
+        <div class="category">
+            Question ${quizIndex+1}/5
+        </div>
+
+        ${progress(quizIndex,5)}
+
+        <div class="question">${q.q}</div>
+
+        ${q.a.map((a,i)=>`
+
+            <button class="choice" onclick="quizAnswer(${i})">
+                ${a}
+            </button>
+
+        `).join("")}
+
+        <button class="btn secondary" onclick="quizSkip()">
+            Skip
+        </button>
+
+    `;
+}
+
+function quizAnswer(i) {
+
+    quizScore += i;
+    quizAnswered++;
+    quizIndex++;
+
+    renderQuiz();
+}
+
+function quizSkip() {
+
+    quizIndex++;
+    renderQuiz();
+}
+
+function showQuizResult() {
+
+    if (quizAnswered === 0) {
+
+        finishScreen("quiz","Santa has insufficient evidence");
+        return;
+    }
+
+    const naughty = Math.round(
+        quizScore/(quizAnswered*3)*100
+    );
+
+    let title;
+    let description;
+
+    if (naughty <= 25) {
+
+        title = "Santa's Little Angel 😇";
+        description = "Very wholesome behaviour g";
+
+    } else if (naughty <= 50) {
+
+        title = "Suspiciously Innocent 🤨";
+        description = "Something is not adding up";
+
+    } else if (naughty <= 75) {
+
+        title = "Certified Christmas Menace 😭";
+        description = "Average German behaviour";
+
+    } else {
+
+        title = "Krampus' Favourite 💀";
+        description = "MAILINNNNN WHAT HAVE YOU BEEN DOING";
+    }
+
+    content.innerHTML = `
+
+        <h2>${title}</h2>
+
+        <div class="resultNumber">${naughty}%</div>
+
+        <p>Naughty 😈</p>
+
+        ${progress(naughty,100)}
+
+        <p>${100-naughty}% Nice 😇</p>
+
+        <p>${description}</p>
+
+        <button class="btn" onclick="goHome()">
+            Back to games
+        </button>
+
+        <button class="btn secondary" onclick="startQuiz()">
+            Try again
+        </button>
+
+    `;
+
+    complete("quiz");
+}
+
+// GAME 4
+// CHRISTMAS WOULD YOU RATHER
+
+const ratherQuestions = [
+
+    [
+        "Have too much snow on Christmas",
+        "Have no snow at all on Christmas"
+    ],
+
+    [
+        "Have unlimited wine throughout December",
+        "Have unlimited Christmas presents"
+    ],
+
+    [
+        "Get a Nintendo Switch with Zelda from Santa",
+        "Get a PS5 with GTA 6 from Santa"
+    ],
+
+    [
+        "Spend Christmas in a luxurious snowy cabin in Scotland",
+        "Visit every Christmas market in Germany with unlimited money"
+    ],
+
+    [
+        "Fight Krampus using the Master Sword",
+        "Escape Santa with a five star wanted level in GTA 6"
+    ],
+
+    [
+        "Reveal your biggest turn-on to me",
+        "Reveal your most embarrassing romantic fantasy"
+    ],
+
+    [
+        "Spend an evening shamelessly flirting over wine",
+        "Spend an evening kissing underneath the mistletoe"
+    ],
+
+    [
+        "Have your crush discover your naughtiest thought about them",
+        "Discover their naughtiest thought about you"
+    ],
+
+    [
+        "Receive a dangerously flirty voice message",
+        "Have someone whisper something cheeky in your ear"
+    ],
+
+    [
+        "Admit who you'd most like to kiss this Christmas",
+        "Admit who you'd most like to wake up next to on Christmas morning"
+    ]
+
+];
+
+let ratherDeck = [];
+let ratherIndex = 0;
+let ratherSelected = false;
+
+function startRather() {
+
+    ratherDeck = shuffle(ratherQuestions);
+    ratherIndex = 0;
+
+    renderRather();
+}
+
+function renderRather() {
+
+    feedback("");
+    ratherSelected = false;
+
+    if (ratherIndex >= ratherDeck.length) {
+
+        finishScreen(
+            "rather",
+            "All ten questionable decisions completed"
+        );
+
+        return;
+    }
+
+    const pair = ratherDeck[ratherIndex];
+
+    content.innerHTML = `
+
+        <div class="category">
+            Question ${ratherIndex+1}/10
+        </div>
+
+        ${progress(ratherIndex,10)}
+
+        <h2>Would you rather...</h2>
+
+        <button class="choice" id="rather0"
+                onclick="chooseRather(0)">
+            ${pair[0]}
+        </button>
+
+        <p style="color:var(--gold);font-weight:bold">
+            OR
+        </p>
+
+        <button class="choice" id="rather1"
+                onclick="chooseRather(1)">
+            ${pair[1]}
+        </button>
+
+        <button class="btn hidden" id="ratherNext"
+                onclick="nextRather()">
+            Next question
+        </button>
+
+        <button class="btn secondary" id="ratherSkip"
+                onclick="nextRather()">
+            Skip
+        </button>
+
+    `;
+}
+
+function chooseRather(i) {
+
+    if (ratherSelected) return;
+
+    ratherSelected = true;
+
+    document.getElementById("rather"+i)
+        .classList.add("selected");
+
+    document.getElementById("rather"+(1-i))
+        .disabled = true;
+
+    document.getElementById("ratherNext")
+        .classList.remove("hidden");
+
+    document.getElementById("ratherSkip")
+        .classList.add("hidden");
+
+    feedback(pick([
+        "Interesting g",
+        "MAILINNNNN",
+        "Fair enough 😭",
+        "That is crazy",
+        "HUGE W",
+        "Understandable"
+    ]));
+}
+
+function nextRather() {
+
+    ratherIndex++;
+    renderRather();
+}
+
+// FESTIVE MUSIC
+// Layered instrumental arrangements
+// Public domain Christmas melodies
+
+let audio = null;
+let master = null;
+let musicTimer = null;
+let musicOn = false;
+let musicStarting = false;
+
+let songIndex = 0;
+let songPosition = 0;
+let nextNoteTime = 0;
+
+const songs = [
+
+    {
+        name:"Carol of the Bells",
+        beat:.22,
+
+        notes:[
+            79,78,79,76,
+            79,78,79,76,
+            79,78,79,76,
+            79,78,79,76,
+
+            83,81,83,79,
+            83,81,83,79,
+            83,81,83,79,
+            83,81,83,79,
+
+            86,84,86,83,
+            86,84,86,83,
+            84,83,84,81,
+            83,81,83,79,
+
+            79,78,79,76,
+            79,78,79,76,
+            79,78,79,76,
+            79,78,79,76
+        ],
+
+        chords:[
+            [52,55,59],
+            [48,52,55],
+            [55,59,62],
+            [50,54,57]
+        ],
+
+        chordLength:8
+    },
+
+    {
+        name:"Jingle Bells",
+        beat:.23,
+
+        notes:[
+            64,64,64,0,
+            64,64,64,0,
+            64,67,60,62,
+            64,0,0,0,
+
+            65,65,65,65,
+            65,64,64,64,
+            64,62,62,64,
+            62,0,67,0,
+
+            64,64,64,0,
+            64,64,64,0,
+            64,67,60,62,
+            64,0,0,0,
+
+            65,65,65,65,
+            65,64,64,64,
+            67,67,65,62,
+            60,0,0,0
+        ],
+
+        chords:[
+            [48,52,55],
+            [48,52,55],
+            [53,57,60],
+            [55,59,62],
+            [48,52,55],
+            [48,52,55],
+            [53,57,60],
+            [55,59,62]
+        ],
+
+        chordLength:8
+    },
+
+    {
+        name:"Deck the Halls",
+        beat:.24,
+
+        notes:[
+            67,0,65,64,
+            62,64,65,62,
+            64,62,60,62,
+            64,60,0,0,
+
+            67,0,65,64,
+            62,64,65,62,
+            64,62,60,62,
+            64,60,0,0,
+
+            62,0,64,65,
+            62,64,0,65,
+            67,62,64,66,
+            67,69,71,72,
+
+            67,0,65,64,
+            62,64,65,62,
+            69,69,69,69,
+            67,65,64,62,
+            60,0,0,0
+        ],
+
+        chords:[
+            [48,52,55],
+            [55,59,62],
+            [48,52,55],
+            [53,57,60],
+            [50,53,57],
+            [55,59,62],
+            [48,52,55],
+            [55,59,62]
+        ],
+
+        chordLength:8
+    }
+
+];
+
+function frequency(midi) {
+
+    return 440*Math.pow(2,(midi-69)/12);
+}
+
+function createReverb() {
+
+    const convolver = audio.createConvolver();
+
+    const length = audio.sampleRate*2.1;
+
+    const impulse = audio.createBuffer(
+        2,
+        Math.floor(length),
+        audio.sampleRate
+    );
+
+    for (let channel=0;channel<2;channel++) {
+
+        const data = impulse.getChannelData(channel);
+
+        for (let i=0;i<data.length;i++) {
+
+            data[i] =
+                (Math.random()*2-1) *
+                Math.pow(1-i/data.length,3);
+        }
+    }
+
+    convolver.buffer = impulse;
+
+    const wet = audio.createGain();
+    wet.gain.value = .17;
+
+    master.connect(convolver);
+    convolver.connect(wet);
+    wet.connect(audio.destination);
+}
+
+function tone(midi,time,duration,volume,type,attack=.015) {
+
+    if (!midi || !audio) return;
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency(midi);
+
+    oscillator.connect(gain);
+    gain.connect(master);
+
+    gain.gain.setValueAtTime(.0001,time);
+
+    gain.gain.exponentialRampToValueAtTime(
+        Math.max(volume,.0002),
+        time+attack
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .0001,
+        time+duration
+    );
+
+    oscillator.start(time);
+    oscillator.stop(time+duration+.02);
+}
+
+function bell(note,time,volume) {
+
+    tone(note,time,1.05,volume,"sine",.005);
+
+    tone(note+12,time,.65,volume*.3,"sine",.005);
+
+    tone(note+19,time,.32,volume*.13,"sine",.004);
+
+    tone(note+24,time,.18,volume*.08,"sine",.003);
+}
+
+function piano(note,time,volume) {
+
+    tone(note,time,.8,volume,"triangle",.008);
+
+    tone(note+12,time,.35,volume*.15,"sine",.005);
+}
+
+function strings(chord,time,duration) {
+
+    chord.forEach(note=>{
+
+        tone(note,time,duration,.025,"triangle",.15);
+
+        tone(note+12,time,duration,.012,"sine",.2);
+    });
+}
+
+function sleighBell(time) {
+
+    const length = Math.floor(audio.sampleRate*.12);
+
+    const buffer = audio.createBuffer(
+        1,length,audio.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i=0;i<length;i++) {
+
+        data[i] =
+            (Math.random()*2-1) *
+            Math.pow(1-i/length,3);
+    }
+
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = audio.createBiquadFilter();
+
+    filter.type = "bandpass";
+    filter.frequency.value = 6500;
+    filter.Q.value = 1.5;
+
+    const gain = audio.createGain();
+    gain.gain.value = .035;
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+
+    source.start(time);
+}
+
+function scheduleNote() {
+
+    const song = songs[songIndex];
+    const position = songPosition;
+    const time = nextNoteTime;
+
+    const note = song.notes[position];
+
+    const chordIndex =
+        Math.floor(position/song.chordLength) %
+        song.chords.length;
+
+    const chord = song.chords[chordIndex];
+
+    if (note) {
+
+        bell(note,time,.075);
+        piano(note-12,time,.045);
+    }
+
+    if (position%2===0) {
+
+        const arpNote =
+            chord[Math.floor(position/2)%chord.length];
+
+        piano(arpNote+12,time,.035);
+
+        sleighBell(time);
+    }
+
+    if (position%4===0) {
+
+        piano(chord[0]-12,time,.06);
+    }
+
+    if (position%song.chordLength===0) {
+
+        strings(
+            chord,
+            time,
+            song.beat*song.chordLength*.98
+        );
+    }
+
+    nextNoteTime += song.beat;
+    songPosition++;
+
+    if (songPosition >= song.notes.length) {
+
+        songPosition = 0;
+        songIndex = (songIndex+1)%songs.length;
+
+        nextNoteTime += .7;
+
+        document.getElementById("songName").textContent =
+            "♫ "+songs[songIndex].name;
+    }
+}
+
+function scheduler() {
+
+    if (!musicOn || !audio) return;
+
+    if (nextNoteTime < audio.currentTime) {
+        nextNoteTime = audio.currentTime+.05;
+    }
+
+    while (nextNoteTime < audio.currentTime+.15) {
+        scheduleNote();
+    }
+}
+
+async function toggleMusic() {
+
+    if (musicStarting) return;
+
+    if (musicOn) {
+
+        musicOn = false;
+
+        clearInterval(musicTimer);
+
+        master.gain.setTargetAtTime(
+            .0001,
+            audio.currentTime,
+            .06
+        );
+
+        document.getElementById("musicToggle").textContent = "♫";
+
+        document.getElementById("songName").textContent =
+            "Music paused";
+
+        return;
+    }
+
+    musicStarting = true;
+
+    try {
+
+        if (!audio) {
+
+            const AudioContext =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            audio = new AudioContext();
+
+            master = audio.createGain();
+
+            master.gain.value = .0001;
+
+            master.connect(audio.destination);
+
+            createReverb();
+        }
+
+        await audio.resume();
+
+        master.gain.setTargetAtTime(
+            .48,
+            audio.currentTime,
+            .15
+        );
+
+        musicOn = true;
+
+        nextNoteTime = audio.currentTime+.08;
+
+        musicTimer = setInterval(scheduler,25);
+
+        document.getElementById("musicToggle").textContent = "🔊";
+
+        document.getElementById("songName").textContent =
+            "♫ "+songs[songIndex].name;
+
+    } catch(error) {
+
+        musicOn = false;
+
+        document.getElementById("songName").textContent =
+            "Music unavailable on this browser";
+
+    } finally {
+
+        musicStarting = false;
+    }
+}
+
+</script>
+
+</body>
+</html>
